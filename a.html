@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>I Owe You a Reply</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--bg1:#7b001c;
+--bg2:#3f0010;
+--gold:#e9b44c;
+--pink:#ff5c8a;
+--paper:#fff6f2;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Playfair Display',serif;
+min-height:100vh;
+overflow-x:hidden;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:30px;
+position:relative;
+background:var(--bg2);
+}
+
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.35);
+z-index:1;
+}
+
+.bouquet.hero{
+position:fixed;
+top:0;
+left:0;
+width:100vw;
+height:100vh;
+object-fit:cover;
+pointer-events:none;
+z-index:0;
+}
+
+.card{
+max-width:600px;
+width:100%;
+background:var(--paper);
+border-radius:20px;
+padding:35px;
+position:relative;
+z-index:3;
+
+border:6px solid transparent;
+
+background:
+linear-gradient(var(--paper),var(--paper)) padding-box,
+linear-gradient(90deg,#ff0000,#ff9900,#ffee00,#00cc44,#0099ff,#6633ff,#cc33ff,#ff0000) border-box;
+background-size:100% 100%, 200% 100%;
+animation:borderMove 3s linear infinite;
+
+box-shadow:
+0 10px 40px rgba(0,0,0,.4);
+}
+
+button{
+cursor:pointer;
+position:relative;
+z-index:10;
+touch-action:manipulation;
+}
+
+#message{
+text-align:center;
+}
+
+#message h1{
+margin-bottom:15px;
+color:#7b001c;
+}
+
+#message p{
+margin-bottom:20px;
+font-family:'Nunito',sans-serif;
+}
+
+.btn{
+padding:12px 25px;
+border:none;
+border-radius:999px;
+background:linear-gradient(45deg,#ff5c8a,#ff9b5c);
+color:white;
+font-weight:bold;
+}
+
+#letter{
+display:none;
+}
+
+#letter h2{
+color:#d82f6a;
+margin-bottom:20px;
+}
+
+#letter p{
+line-height:1.8;
+margin-bottom:16px;
+}
+
+/* ---------- YES / NO SECTION ---------- */
+
+.question{
+text-align:center;
+font-weight:600;
+font-size:20px;
+color:#7b001c;
+margin-top:10px;
+}
+
+.answer-area{
+min-height:110px;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:24px;
+margin-top:10px;
+}
+
+.answer-btn{
+padding:14px 34px;
+border:none;
+border-radius:999px;
+font-size:18px;
+font-weight:bold;
+font-family:'Nunito',sans-serif;
+color:white;
+touch-action:manipulation;
+}
+
+#yesBtn{
+background:linear-gradient(45deg,#2fbf71,#7be495);
+}
+
+#noBtn{
+background:linear-gradient(45deg,#e63946,#ff6b6b);
+transition:left .25s ease, top .25s ease;
+}
+
+/* ---------- MOVING RAINBOW BORDER ---------- */
+
+@keyframes borderMove{
+from{background-position:0 0, 0% 0;}
+to{background-position:0 0, 200% 0;}
+}
+
+/* ---------- THANK YOU PAGE ---------- */
+
+#rain{
+position:fixed;
+inset:0;
+display:none;
+overflow:hidden;
+z-index:999;
+background:
+radial-gradient(circle,
+#8f1734,
+#420010);
+}
+
+.rain-title{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+border:6px solid transparent;
+background:
+linear-gradient(#fff,#fff) padding-box,
+linear-gradient(90deg,#ff0000,#ff9900,#ffee00,#00cc44,#0099ff,#6633ff,#cc33ff,#ff0000) border-box;
+background-size:100% 100%, 200% 100%;
+animation:borderMove 3s linear infinite;
+padding:28px;
+border-radius:15px;
+text-align:center;
+z-index:1000;
+width:min(90vw,460px);
+box-shadow:0 10px 40px rgba(0,0,0,.4);
+}
+
+.rain-title h2{
+color:#d82f6a;
+margin-bottom:12px;
+}
+
+.rain-title p{
+font-family:'Nunito',sans-serif;
+line-height:1.7;
+margin-bottom:12px;
+color:#3f0010;
+}
+
+.rain-title .signoff{
+font-weight:700;
+color:#7b001c;
+margin-bottom:18px;
+}
+
+.rose{
+position:absolute;
+top:-120px;
+animation:fall linear infinite;
+pointer-events:none;
+}
+
+.rose.photo{
+aspect-ratio:1/1;
+object-fit:cover;
+border-radius:14px;
+border:3px solid #fff;
+box-shadow:0 4px 14px rgba(0,0,0,.45);
+}
+
+@keyframes fall{
+
+from{
+transform:
+translateY(-100px)
+rotate(0deg);
+}
+
+to{
+transform:
+translateY(120vh)
+rotate(720deg);
+}
+
+}
+
+.back{
+margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ONE FULL SCREEN IMAGE -->
+<img src="background.png.jpeg" class="bouquet hero">
+
+<div class="card" id="card">
+
+<div id="message">
+
+<h1>hey my love desss</h1>
+
+<button class="btn" id="openBtn" type="button" onclick="openLetter()">
+Open Message
+</button>
+
+</div>
+
+<div id="letter">
+
+<h2>Hi my love destiny ,</h2>
+
+<p>
+        hello my love desssssss 
+</p>
+
+<p>
+i am very grateful for you.
+i am thank God for letting me meet with a beautiful soul like you.
+you always light up my day with your unmatched energy and positivity. 
+i miss you more and everyday i realyy think about you because you always make my days
+even the days that look boring and dull, you always make them bright and colorful to me 
+thank you for being my sunshine and for always being there for me . nakupenda sana.
+===naeza penda to meet you again physically-- ukieza shuka timauuu...
+
+
+I've been thinking about this for a while. You are kind, you make me smile, and I really miss your voice. I want to get to know you even better, and I'd love it if you would be my girlfriend. Will youuuuu🥰👄💍💍?
+
+</p>
+
+
+
+
+
+>
+
+<div class="answer-area" id="answerArea">
+
+<button class="answer-btn" id="yesBtn" type="button">
+Yes 💖
+</button>
+
+<button class="answer-btn" id="noBtn" type="button">
+No
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<div id="rain">
+
+<div class="rain-title" id="thanksBox">
+
+<h2>
+Thank you
+</h2>
+
+<p>
+thank you for accepting to be my girlfriend.
+ I promise to always love you, support you, and make you feel special every single day.
+  nitakupea all the attention and love you deserve. 
+</p>
+
+<p>
+
+=======love youuuuuuu🥰🥰🥰======
+</p>
+
+<p class="signoff">
+
+</p>
+
+<button
+class="btn back"
+type="button"
+onclick="closeRain()">
+Back
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* ---------- OPEN MESSAGE ---------- */
+
+function openLetter(){
+
+var m = document.getElementById('message');
+var l = document.getElementById('letter');
+
+if(m) m.style.display = 'none';
+if(l) l.style.display = 'block';
+
+}
+
+/* second way of attaching it, in case the inline one is ever blocked */
+(function(){
+var b = document.getElementById('openBtn');
+if(b) b.addEventListener('click', openLetter);
+})();
+
+/* ---------- YES / NO LOGIC ---------- */
+
+const yesBtn = document.getElementById('yesBtn');
+const noBtn  = document.getElementById('noBtn');
+
+/* Move the No button to a new random spot every time it is touched */
+function moveNo(e){
+
+if(e){
+e.preventDefault();
+e.stopPropagation();
+}
+
+/* take it out of the card so it can roam the whole screen */
+noBtn.style.position='fixed';
+noBtn.style.zIndex='500';
+
+const w = noBtn.offsetWidth;
+const h = noBtn.offsetHeight;
+const margin = 10;
+
+const maxX = window.innerWidth  - w - margin;
+const maxY = window.innerHeight - h - margin;
+
+noBtn.style.left = (margin + Math.random()*Math.max(0,maxX-margin)) + 'px';
+noBtn.style.top  = (margin + Math.random()*Math.max(0,maxY-margin)) + 'px';
+
+}
+
+/* pointerdown covers both touch and mouse; click is a safety net */
+noBtn.addEventListener('pointerdown', moveNo);
+noBtn.addEventListener('click', moveNo);
+
+yesBtn.addEventListener('click', startRain);
+
+/* ---------- YOUR OWN FLOWER PICTURES (Yes page) ---------- */
+
+/* HOW TO ADD YOUR FLOWERS:
+   1. Copy your flower pictures from your gallery into the SAME folder
+      as this file.
+   2. Write their exact file names in the list below (keep the quotes
+      and the commas). Add as many as you like.
+   Only these pictures will fall on the Yes page. */
+const myPhotos = [
+'flower1.png.jpeg',
+'flower2.png.jpeg',
+'flower3.png.jpeg'
+];
+
+function startRain(){
+
+const rain =
+document.getElementById('rain');
+
+rain.style.display = 'block';
+
+if(myPhotos.length === 0) return;
+
+for(let i=0;i<40;i++){
+
+const img =
+document.createElement('img');
+
+img.src =
+myPhotos[Math.floor(Math.random()*myPhotos.length)];
+
+img.className = 'rose photo';
+
+img.style.left =
+Math.random()*100 + '%';
+
+img.style.width =
+60 + Math.random()*50 + 'px';
+
+img.style.animationDuration =
+5 + Math.random()*7 + 's';
+
+img.style.animationDelay =
+Math.random()*3 + 's';
+
+/* a picture that cannot load is simply removed */
+img.onerror = ()=>{ img.remove(); };
+
+rain.appendChild(img);
+
+}
+
+}
+
+function closeRain(){
+
+location.reload();
+
+}
+
+</script>
+
+</body>
+</html>
